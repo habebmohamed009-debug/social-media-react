@@ -36,6 +36,8 @@ jobs:
             sed -i "s|createWebHistory(import.meta.env.BASE_URL)|createWebHistory(\x27/${REPO_NAME}/\x27)|g" "$file"
           done || true
       - name: Configure and Build
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
         run: |
           REPO_NAME="${{ github.event.repository.name }}"
           REPO_OWNER="${{ github.repository_owner }}"

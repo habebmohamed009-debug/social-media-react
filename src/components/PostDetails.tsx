@@ -93,7 +93,7 @@ export default function PostDetails() {
                             </h3>
                             <p className="truncate text-xs text-slate-500">@mostafa</p>
                             <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-400">
-                            <span>{new Date(postDetailsData?.createdAt).toLocaleString("en-us",{
+                            <span>{new Date(postDetailsData?.createdAt!).toLocaleString("en-us",{
                             dateStyle:"medium",
                             timeStyle:"medium"
                         })}</span>

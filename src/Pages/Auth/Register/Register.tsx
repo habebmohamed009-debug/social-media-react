@@ -118,7 +118,7 @@ async function registerFn(formData:registerSchemaType){
           control={control}
           render={({ field,fieldState }) => {
             return (
-              <Select
+              <><Select
                 {...field}
                 isInvalid={Boolean(fieldState.error)}
                 fullWidth
@@ -141,8 +141,10 @@ async function registerFn(formData:registerSchemaType){
                     </ListBox.Item>
                   </ListBox>
                 </Select.Popover>
-                <FieldError>{fieldState.gender?.message}</FieldError>
               </Select>
+              
+              </>
+              
             );
           }}
         />

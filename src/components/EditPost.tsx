@@ -8,7 +8,7 @@ export default function EditPost({post,setShowEditPost,refetchPosts}:{post:IPost
     const [editPostTextInput,setEditPostTextInput]=useState<string>()
     const [userImgInput,setUserImgInput]=useState<File|string>()
     const imgInput=useRef<HTMLInputElement>(null)
-    const [isLoading,setIsLoading]=useState<boolean>(false)
+   
     function getImgUrl(){
         const imgFile=imgInput.current?.files![0]
         setUserImgInput(imgFile)
@@ -27,15 +27,13 @@ export default function EditPost({post,setShowEditPost,refetchPosts}:{post:IPost
                 setEditPostTextInput("")
                 refetchPosts()
                 setShowEditPost(false)
-                setIsLoading(false)
+                
             }
         } catch (error) {
             if(isAxiosError(error)){
                 console.log(error.response);
                 
             }
-        }finally{
-            setIsLoading(true)
         }
     }
     useEffect(()=>{
